@@ -3,3 +3,5 @@ This wiki serves as documentation to my accompanying tests driven development pr
 Problem: I need to learn how to write effective tests that allow me to fail first in my development and then write the correctly functioning code that ensures a pass.
 
 Approach: I will use resources from my Next Level Rails class and [http://guides.rubyonrails.org/testing.html](http://guides.rubyonrails.org/testing.html) to help me write correct tests.
+
+Note to self: 10:14
