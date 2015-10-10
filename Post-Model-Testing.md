@@ -18,8 +18,8 @@ Now my next concern is that I have two attributes that I want to ensure are test
 I ran Guardfile and both tests failed and this is because there are no validations at all right now in the post model, let alone of the the title and body attributes. Now we assign those into ```app/models/post.rb``` as so.
 
     class Post < ActiveRecord::Base
-	validates :title, presence: true
-	validates :body, presence: true
+        validates :title, presence: true
+        validates :body, presence: true
     end
 
 I ran Guard again and the tests now pass. 
