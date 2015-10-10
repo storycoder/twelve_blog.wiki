@@ -48,3 +48,4 @@ I run guardfile and get something new from Guard, not an error but a failure:
 
 This test points me to a failure due to line 7 of the test ```assert_not_nil assigns(:posts)```. My understanding is that this test is looking for an instance variable for @posts, but my hunch is that this test is not relevant yet because there is not a post.rb model yet. I don't know for sure at this point, but I believe that once we create a valid instance variable via the model and associate it through index, this test will pass. I will follow up once we get to the model to see if my hunch works out.
 
+Next mackenzie created a new action and view. I wrote an almost identical test and it errored and failed the same way as the index test. The key difference is we use ```get :new``` instead of ```get :index```
