@@ -14,6 +14,6 @@ I had no idea why this was happening because my tests work running just fine wit
 
 I even made and new test_app with duplicate tests, gems, controller and model to see what results I got. lo and behold: ```4 runs, 6 assertions, 0 failures, 0 errors, 0 skips```
 
-I now knew the problem was isolated in my specific app. I next pasted the helper error into Google and that's how I found my solution. Ala [Rails Issues](https://github.com/rails/rails/issues/18660), I learned that all of my names of my in filepath MUST BE lowercase. I made this correction and removed any numbers there part of my filenames for good measure. That seems to have done the trick because all of my current tests are back passing. my new file path to through the app name is ```workspace/rails/app_challeng/twelve_blog```
+I now knew the problem was isolated in my specific app. I next pasted the helper error into Google and that's how I found my solution. Ala [Rails Issues](https://github.com/rails/rails/issues/18660), I learned that all of my names of my in filepath MUST BE lowercase. I made this correction and removed any numbers there part of my filenames for good measure. That seems to have done the trick because all of my current tests are back passing. my new file path to through the app name is ```workspace/rails/app_challenge/twelve_blog```
 
 Don't ask me why I got this error. I have no idea. I'm just glad this app works again. 
