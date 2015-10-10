@@ -1,0 +1,1 @@
+Created ```app/models/post.rb``` in terminal ```rails g model Post title:string body:text```
