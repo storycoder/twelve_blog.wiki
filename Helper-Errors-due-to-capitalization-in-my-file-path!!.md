@@ -10,5 +10,9 @@ The other looked like:
  
     Missing helper file helpers//Users/xxxx/Sites/xxxx/app/helpers/application_helper.rb_helper.rb #18660
 
-I discovered ala [Rails Issues](https://github.com/rails/rails/issues/18660) that I needed to ensure all of my names of my in filepath were lowercase. I made the correction and removed any numbers in my file to boot for good measure and that seems to have done the trick because all of my current tests are back passing. my new file path to through the app name is ```workspace/rails/app_challeng/twelve_blog```
+I had no idea why this was happening because my tests work running just fine with no errors and I'd done nothing else to the code prior to shutting down. I'd like to think I wasn't quite freaking out, but I was close. 
+
+I even made and new test_app with duplicate tests, gems, controller and model to see what results I got. lo and behold: ```4 runs, 6 assertions, 0 failures, 0 errors, 0 skips```
+
+I knew it was in my app so I pasted the helper error into Google and that's how I found my solution. Ala [Rails Issues](https://github.com/rails/rails/issues/18660), I learned that all of my names of my in filepath were lowercase. I made the correction and removed any numbers in my file to boot for good measure and that seems to have done the trick because all of my current tests are back passing. my new file path to through the app name is ```workspace/rails/app_challeng/twelve_blog```
 
