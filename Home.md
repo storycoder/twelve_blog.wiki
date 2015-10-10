@@ -2,38 +2,39 @@
 Mackenzie created posts controller and added the index action to it. 
 Before adding this action myself, I wrote the following test in ```test\controllers\posts_controller_test.rb``` using mini-tests and Guardfile.
 
-```test "should get index" do 
+    test "should get index" do 
   	get :index
   	assert_response :success
   	assert_not_nil assigns(:posts)
-  end```
+    end
 
 I got the following error:
 
-```1) Error:
-PostsControllerTest#test_should_get_index:
-AbstractController::ActionNotFound: The action 'index' could not be found for PostsController
-    test/controllers/posts_controller_test.rb:5:in `block in <class:PostsControllerTest>'```
+    1) Error:
+    PostsControllerTest#test_should_get_index:
+    AbstractController::ActionNotFound: The action 'index' could not be found for PostsController
+    test/controllers/posts_controller_test.rb:5:in `block in <class:PostsControllerTest>'
 
 There is no index action in posts_controller ( or any action for that matter ) so the test feedback returns an error. I need to read up more on this but my hunch is because there is no index action to get thus the error. 
 
 So I add the index action:
 
-```class PostsController < ApplicationController
+    class PostsController < ApplicationController
 
-	def index
-	end
+	 def index
+	 end
 	
-end```
+    end
 
 and run Guard and get: 
 
-```1) Error:
-PostsControllerTest#test_should_get_index:
-ActionView::MissingTemplate: Missing template posts/index, application/index with {:locale=>[:en], :formats=>[:html], :variants=>[], :handlers=>[:erb, :builder, :raw, :ruby, :coffee, :jbuilder]}. Searched in:
-  * "/Users/josephmargolis/workspace/rails/12AppChallenge/the12in12_blog/app/views"
+    1) Error:
+    PostsControllerTest#test_should_get_index:
+    ActionView::MissingTemplate: Missing template posts/index, application/index with {:locale=>[:en],
+    :formats=>[:html], :variants=>[], :handlers=>[:erb, :builder, :raw, :ruby, :coffee, :jbuilder]}.     Searched in:
+    * "/Users/josephmargolis/workspace/rails/12AppChallenge/the12in12_blog/app/views"
 
-    test/controllers/posts_controller_test.rb:5:in `block in <class:PostsControllerTest>'```
+      test/controllers/posts_controller_test.rb:5:in `block in <class:PostsControllerTest>'
 
 The error pertains to line 5 of the test ```get :index``` and specifically is referring to views. this get test is not only expecting there to be an action in the controller, but a corresponding view in app/views/post. 
 
@@ -41,9 +42,9 @@ in terminal ```touch app/views/posts/index.html.erb```
 
 I run guardfile and get something new from Guard, not an error but a failure:
 
-```1) Failure:
-PostsControllerTest#test_should_get_index [/Users/josephmargolis/workspace/rails/12AppChallenge/the12in12_blog/test/controllers/posts_controller_test.rb:7]:
-Expected nil to not be nil.```
+    1) Failure:
+    PostsControllerTest#test_should_get_index [/Users/josephmargolis/workspace/rails/12AppChallenge/the12in12_blog/test/controllers/posts_controller_test.rb:7]:
+    Expected nil to not be nil.```
 
-This test points me to a failure due to line 7 of the test ```assert_not_nil assigns(:posts)```. My understanding is that this test is looking for an instance variable for @posts, but my hunch is that this test is not relevant yet because there is not a post.rb model yet. I don't know for sure at this point, but I believe that once we create a valid instance variable via the model and associate it through index, this test will pass. 
+This test points me to a failure due to line 7 of the test ```assert_not_nil assigns(:posts)```. My understanding is that this test is looking for an instance variable for @posts, but my hunch is that this test is not relevant yet because there is not a post.rb model yet. I don't know for sure at this point, but I believe that once we create a valid instance variable via the model and associate it through index, this test will pass. I will follow up once we get to the model to see if my hunch works out.
 
