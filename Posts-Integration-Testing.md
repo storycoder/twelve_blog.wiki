@@ -70,7 +70,7 @@ So far I get the following errors with the test, that I'm still trying to solve:
 
 Here is my ```posts/index.html.erb```:
 
-	<h1>Post</h1>
+	<h1>Posts</h1>
 
 	<%= link_to 'Create Post', new_post_path %>
 
