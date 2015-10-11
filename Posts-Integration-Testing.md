@@ -1,4 +1,4 @@
-UPDATE 10/11/15 12:01 pm ET: 
+**UPDATE** 10/11/15 12:01 pm ET: 
 
 I noticed I had an error in method i wrote in ```test/integration/posts_test.rb```
 
