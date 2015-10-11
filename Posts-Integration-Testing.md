@@ -101,3 +101,18 @@ UPDATE: I can now confirm that the test is at least accessing ```posts/index.htm
             test/integration/posts_test.rb:14:in `block in <class:PostsTest>'
 
 Specifically look to the line of code that's causing the error ```rb:14``` which is looking to see if the page has the content, "Posts." This error occurs due to changing ```<h1>Posts</h1>``` to ```<h1>Post</h1>``` in ```posts/index.html.erb```. Once I change it back, the test moves on to original error.
+
+UPDATE 10/11/15 12:01 pm ET: 
+
+I noticed I had an error in method i wrote in ```test/integration/posts_test.rb```
+
+For: 
+
+    def set_up
+  	    @entry_one = posts(:entry_one)
+  	    @entry_two = posts(:entry_two)
+
+  	    visit posts_path
+    end
+
+I'd originally written ```visit_events_path``` and there's all sorts of wrong about that. Unfortunately, I still was returned the same errors after making the correction.
