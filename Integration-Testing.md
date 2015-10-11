@@ -1,0 +1,94 @@
+Admittedly, I started out backwards. As I'd already formatted ```posts/new.html.erb``` per the video as such:
+
+    <h1>This is NEW Posts</h1>
+
+    <%= form_for :post, url: posts_path do |f| %>
+	<p>
+		<%= f.label :title %><br>
+		<%= f.text_field :title %>
+	</p>
+	<p>
+		<%= f.label :body %><br>
+		<%= f.text_area :body %>
+	</p>
+	<p>
+		<%= f.submit "Create Post" %>
+	</p>
+    <% end %>
+
+I still saw this as an opportunity to write the test. I created my test ```rails g integration_test posts``` and opened ```test/integration/posts_test.rb``` Next I called a lesson from my Next Level Rails class. Using an integration test from instructor [Tim Cheadle's Movie Night App](https://github.com/timcheadle/movie-night/blob/master/test/integration/events_test.rb) as my template, I wrote:
+
+    require 'test_helper'
+
+    class PostsTest < ActionDispatch::IntegrationTest
+  
+      def set_up
+  	    @entry_one = posts(:entry_one)
+  	    @entry_two = posts(:entry_two)
+
+  	    visit_events_path
+
+      end 
+
+    test 'Index page shows all posts' do 
+	    assert page.has_content?('Posts')
+
+	    assert page.has_content?(@entry_one.title)
+	    assert page.has_content?(@entry_two.body)
+
+	    assert page.has_content?(@entry_one.title)
+	    assert page.has_content?(@entry_two.body)
+
+    end
+
+    test 'Can create posts' do 
+
+	    click_link('Create Post')
+
+	    fill_in 'Title', with: 'My Blog Entry'
+	    fill_in 'Body', with: 'My ipsum is your ipsum'
+
+	    click_button 'Create Post'
+
+	    assert page.has_content?('My Blog Entry')
+	    assert page.has_content?('My ipsum is your ipsum')
+    end
+
+    end
+
+So far I get the following errors with the test, that I'm still trying to solve. 
+
+    ERROR["test_Can_create_posts", PostsTest, 2015-10-11 06:15:36 -0400]
+     test_Can_create_posts#PostsTest (1444558536.89s)
+    Capybara::ElementNotFound:         Capybara::ElementNotFound: Unable to find link "Create Post"
+            test/integration/posts_test.rb:27:in `block in <class:PostsTest>'
+
+    ERROR["test_Index_page_shows_all_posts", PostsTest, 2015-10-11 06:15:36 -0400]
+     test_Index_page_shows_all_posts#PostsTest (1444558536.89s)
+    Capybara::ElementNotFound:         Capybara::ElementNotFound: Unable to find xpath "/html"
+            test/integration/posts_test.rb:15:in `block in <class:PostsTest>'
+
+Here is my ```posts/index.html.erb```:
+
+	<h1>Post</h1>
+
+	<%= link_to 'Create Post', new_post_path %>
+
+	<table>
+	  <thead>
+	    <tr>
+	      <th>Title</th>
+	      <th>Body</th>
+	    </tr>
+	  </thead>
+	  <tbody>
+	    <% @posts.each do |post| %>
+	      <tr>
+	        <th><%= link_to post.title, post %></th>
+	        <th><%= post.body %></th>
+	      </tr>
+	    <% end %>
+	  </tbody>
+	</table>
+
+I'm actively looking for a solution to this and have slacked classmates and teacher on the class slack channel for support. Will continue updating with steps that bring me closer resolving these errors. 
