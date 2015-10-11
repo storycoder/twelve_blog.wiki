@@ -1,4 +1,4 @@
-Admittedly, I started out backwards. As I'd already formatted ```posts/new.html.erb``` per the video as such:
+Admittedly, I started out backwards. As I'd already formatted ```posts/new.html.erb``` per [the video](https://mackenziechild.me/12-in-12/2/) as such:
 
     <h1>This is NEW Posts</h1>
 
