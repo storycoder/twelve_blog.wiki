@@ -1,4 +1,9 @@
-**UPDATE** 10/11/15 12:01 pm ET: 
+**ERROR UPDATE** 10/11/15 12:01 pm ET:
+I just received a response to my query concerned these errors in the [Capybara Google Group](https://groups.google.com/forum/#!topic/ruby-capybara/4E4-GCsRHgY) and the error is so obvious it's inconspicuous. 
+
+I defined the setup method in ```test/integration/posts_test.rb``` as ```def set_up``` instead of the correct ```def setup```. Problem solved. I'm now getting a different error on not having yet created ```posts/show.html.erb```, but this is expected. I will continue after the hr break just below "SEE ERROR UPDATES ABOVE."
+
+**ERROR UPDATE** 10/11/15 12:01 pm ET: 
 
 I noticed I had an error in method i wrote in ```test/integration/posts_test.rb```
 
@@ -117,3 +122,6 @@ UPDATE: I can now confirm that the test is at least accessing ```posts/index.htm
             test/integration/posts_test.rb:14:in `block in <class:PostsTest>'
 
 Specifically look to the line of code that's causing the error ```rb:14``` which is looking to see if the page has the content, "Posts." This error occurs due to changing ```<h1>Posts</h1>``` to ```<h1>Post</h1>``` in ```posts/index.html.erb```. Once I change it back, the test moves on to original error.
+
+**SEE ERROR UPDATES ABOVE**
+***
