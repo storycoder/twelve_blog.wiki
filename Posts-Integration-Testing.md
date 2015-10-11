@@ -34,9 +34,9 @@ I still saw this as an opportunity to write the test. I created my test ```rails
 	    assert page.has_content?('Posts')
 
 	    assert page.has_content?(@entry_one.title)
-	    assert page.has_content?(@entry_two.body)
+	    assert page.has_content?(@entry_one.body)
 
-	    assert page.has_content?(@entry_one.title)
+	    assert page.has_content?(@entry_two.title)
 	    assert page.has_content?(@entry_two.body)
 
     end
