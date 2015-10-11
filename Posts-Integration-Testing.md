@@ -56,17 +56,17 @@ I still saw this as an opportunity to write the test. I created my test ```rails
 
     end
 
-So far I get the following errors with the test, that I'm still trying to solve. 
+So far I get the following errors with the test, that I'm still trying to solve: 
 
     ERROR["test_Can_create_posts", PostsTest, 2015-10-11 06:15:36 -0400]
-     test_Can_create_posts#PostsTest (1444558536.89s)
+    test_Can_create_posts#PostsTest (1444558536.71s)
     Capybara::ElementNotFound:         Capybara::ElementNotFound: Unable to find link "Create Post"
-            test/integration/posts_test.rb:27:in `block in <class:PostsTest>'
+            test/integration/posts_test.rb:26:in `block in <class:PostsTest>'
 
     ERROR["test_Index_page_shows_all_posts", PostsTest, 2015-10-11 06:15:36 -0400]
-     test_Index_page_shows_all_posts#PostsTest (1444558536.89s)
+    test_Index_page_shows_all_posts#PostsTest (1444558536.72s)
     Capybara::ElementNotFound:         Capybara::ElementNotFound: Unable to find xpath "/html"
-            test/integration/posts_test.rb:15:in `block in <class:PostsTest>'
+            test/integration/posts_test.rb:14:in `block in <class:PostsTest>'
 
 Here is my ```posts/index.html.erb```:
 
@@ -92,3 +92,12 @@ Here is my ```posts/index.html.erb```:
 	</table>
 
 I'm actively looking for a solution to this and have slacked classmates and teacher on the class slack channel for support. Will continue updating with steps that bring me closer resolving these errors. 
+
+UPDATE: I can now confirm that the test is at least accessing ```posts/index.html.erb``` due to the following failure:
+
+    ERROR["test_Index_page_shows_all_posts", PostsTest, 2015-10-11 06:15:37 -0400]
+     test_Index_page_shows_all_posts#PostsTest (1444558537.01s)
+    Capybara::ElementNotFound:         Capybara::ElementNotFound: Unable to find xpath "/html"
+            test/integration/posts_test.rb:14:in `block in <class:PostsTest>'
+
+Specifically look to the line of code that's causing the error ```rb:14``` which is looking to see if the page has the content, "Posts." This error occurs due to changing ```<h1>Posts</h1>``` to ```<h1>Post</h1>``` in ```posts/index.html.erb```. Once I change it back, the test moves on to original error.
