@@ -127,7 +127,7 @@ I used the documentation for a Controller Test in [Rails Guides: A Guide to Test
       get :show, id: @post.id
       assert_response :success
       assert_not_nil assigns(:post)
-  end
+    end
 
 I'm currently having issues with this one. I wrote a test for "should get show" that passes. But it also does not fail. (The above setup method seems relateable to the create, edit, update and destroy actions in ```posts_controller.rb``` but not the show action). This test will pass whether there's a show action in the controller or not, let alone if there's a view associated to an action. THIS IS PROBLEMATIC!!
 
