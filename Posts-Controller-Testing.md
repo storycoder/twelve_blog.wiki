@@ -124,13 +124,45 @@ I used the documentation for a Controller Test in [Rails Guides: A Guide to Test
     end
 
     test "should show post" do
-       get :show, id: @post.id
-       assert_response :success
-    end
+      get :show, id: @post.id
+      assert_response :success
+      assert_not_nil assigns(:post)
+  end
 
 I'm currently having issues with this one. I wrote a test for "should get show" that passes. But it also does not fail. (The above setup method seems relateable to the create, edit, update and destroy actions in ```posts_controller.rb``` but not the show action). This test will pass whether there's a show action in the controller or not, let alone if there's a view associated to an action. THIS IS PROBLEMATIC!!
 
 How do I get the test in ```test/posts_controller_test.rb```, "should get show", to fail? and will follow up with updates at the top of this post.
+
+**UPDATE** 10/12/15 5:10pm ET
+
+After taking a few hours away from this test, I went through the steps. First I ran the test with no show action in ```posts_controller.rb``` and, as expected, got an error. 
+
+    ERROR["test_should_show_post", PostsControllerTest, 2015-10-12 15:31:49 -0400]
+    test_should_show_post#PostsControllerTest (1444678309.41s)
+    AbstractController::ActionNotFound:         AbstractController::ActionNotFound: The action 'show' could not be found for PostsController
+            test/controllers/posts_controller_test.rb:17:in `block in <class:PostsControllerTest>'
+
+Next I added the action:
+
+    def show
+    end
+
+and got an error
+
+    ERROR["test_should_show_post", PostsControllerTest, 2015-10-12 15:31:49 -0400]
+    test_should_show_post#PostsControllerTest (1444678309.20s)
+    ActionView::MissingTemplate:         ActionView::MissingTemplate: Missing template posts/show,  application/show with {:locale=>[:en], :formats=>[:html], :variants=>[], :handlers=>[:erb, :builder, :raw, :ruby, :coffee, :jbuilder]}. Searched in:
+          * "/Users/josephmargolis/workspace/rails/app_challenge/twelve_blog/app/views"
+        
+            test/controllers/posts_controller_test.rb:17:in `block in <class:PostsControllerTest>'
+
+The third line of this error is happening because test is expecting to find a corresponding file ```views/posts```. In the terminal I wrote ```touch app/views/posts/show.html.erb``` and ran the test again.
+
+Finally the tests works and I get a proper failure because I'm passed nil for the ```assert_not_nil assigns(:post)``` inside my action. 
+
+Next I added ```@post = Post.find(params[:id]``` inside the show action and ran the test again and it passed.
+
+I'm not sure what happened in my earlier run. It was probably just me having my head up my butt in some sort of way. Needless to see the process error-ed, failed and passed as expected for the show action when I came back to it. No de-bugging was needed apparently aside from removing my head from a dark place :-1
 
 ***
 **The Create Action Test**
@@ -144,8 +176,6 @@ How do I get the test in ```test/posts_controller_test.rb```, "should get show",
 ***
 **The Destroy Action Test**
  
-
-
 
 
 
