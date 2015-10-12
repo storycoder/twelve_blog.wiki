@@ -64,9 +64,10 @@ How was this so, when I assigned ```@post = Post.new``` in the controller. The a
 
 Now, both the index and new post_controller tests are written correctly to look for actions and assert assignment to the post/posts instance variable. 
 
+***
 **Test the New Action**
 
-When writing controller tests, I'm learned quickly that calling ```rake routes``` in the terminal is invaluable.
+Very early in this work of writing controller tests, I learned quickly that calling ```rake routes``` in the terminal is invaluable.
 
        Prefix Verb   URI Pattern               Controller#Action
         posts GET    /posts(.:format)          posts#index
@@ -111,6 +112,36 @@ and get the following different error:
             test/controllers/posts_controller_test.rb:21:in `block in <class:PostsControllerTest>'
 
 My key clue in all this is ```ActionView::MissingTemplate: Missing template posts/new``` which points me to the views. Specifically, the controller is looking for a file called ```new.html.erb``` in the views/posts folder to match the controllers' "new" action and it's currently missing because it doesn't yet exist. That is until ```touch app/views/posts/new.html.erb```.  Viola! The test passes!! 
+
+***
+**Test the Show Action**
+
+    def setup
+      @post = posts(:entry_one)
+    end
+
+    test "should show post" do
+       get :show, id: @post.id
+       assert_response :success
+    end
+
+I'm currently having issues with this one. I wrote a test for "should get show" that passes. But it also does not fail. (The above setup method seems relateable to the create, edit, update and destroy action in ```posts_controller.rb``` but not the show action). This test will pass whether there's a show action in the controller or not, let alone if there's a view associated to an action. THIS IS PROBLEMATIC!!
+
+How do I get the test in ```test/posts_controller_test.rb```, "should get show", to fail? and will follow up with updates at the top of this post.
+
+***
+**The Create Action Test**
+
+***
+**The Edit Action Test**
+
+***
+**The Update Action Test**
+
+***
+**The Destroy Action Test**
+ 
+
 
 
 
