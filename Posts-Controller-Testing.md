@@ -175,7 +175,77 @@ I'm still wrapping my head around the how's and whys to testing at this point, b
 ***
 **The Create Action Test**
 
-I modeled this test from Controller Test in {Rails Guides: What to Include in your Tests](http://guides.rubyonrails.org/testing.html#what-to-include-in-your-functional-tests)
+I modeled my test from Controller Test in {Rails Guides: What to Include in your Tests](http://guides.rubyonrails.org/testing.html#what-to-include-in-your-functional-tests). I my planning for this test I also ran ```rake routes``` to see the call and path for CREATE. 
+
+    POST   /posts(.:format)          posts#create
+
+Unfortunately there was not a given path to the right of POST. But I looked at sample test I modeled in Rails Guides and verified that the attribute (:article) was singular. Also, the create action in ```events_controller.rb``` of the [Movie Night App](https://github.com/timcheadle/movie-night/blob/master/app/controllers/events_controller.rb) we've been building in my Next Level Rails class was singular (@event) as well. 
+
+Here's my test:
+
+    test "should post create" do 
+      assert_difference('Post.count') do 
+        post :create, post: {title: 'My Post', body: 'Some ipsum'}
+      end
+
+      assert_redirected_to post_path(assigns(:post))
+    end
+
+I ran it and it immediately returned an error as expected.
+
+    ERROR["test_should_post_create", PostsControllerTest, 2015-10-12 15:31:49 -0400]
+    test_should_post_create#PostsControllerTest (1444678309.38s)
+    AbstractController::ActionNotFound:         AbstractController::ActionNotFound: The action 'create' could not be found for PostsController
+            test/controllers/posts_controller_test.rb:30:in `block (2 levels) in <class:PostsControllerTest>'
+            test/controllers/posts_controller_test.rb:29:in `block in <class:PostsControllerTest>'
+
+Line three of the error message explains that the test needs to find the CREATE action in the controller, so I write:
+
+    def create
+    new
+
+I get another error about explaining that's it's look for a view.
+
+    ERROR["test_should_post_create", PostsControllerTest, 2015-10-12 15:31:49 -0400]
+    test_should_post_create#PostsControllerTest (1444678309.38s)
+    ActionView::MissingTemplate:         ActionView::MissingTemplate: Missing template posts/create, application/create with {:locale=>[:en], :formats=>[:html], :variants=>[], :handlers=>[:erb, :builder,  :raw, :ruby, :coffee, :jbuilder]}. Searched in:
+          * "/Users/josephmargolis/workspace/rails/app_challenge/twelve_blog/app/views"
+        
+            test/controllers/posts_controller_test.rb:30:in `block (2 levels) in <class:PostsControllerTest>'
+            test/controllers/posts_controller_test.rb:29:in `block in <class:PostsControllerTest>'
+
+But I already know (don't ask me why at this point. I just know) that there is no create view and that a created post will then redirect to ```post/:id``` after properly saving based on the create action I mentioned above in Tim's Movie night app. Here's my action. 
+
+	def create
+		@post = Post.new(post_params)
+
+		if @post.save
+			redirect_to @post, notice: 'Post created successfully'
+		else
+			render :new
+		end
+	end
+    
+At this point I don't understand why ```'Post.count'``` is important to my test. Based on what I'm seeing with @post.save, my educated guess is that it has to do with the [```assert_difference```](http://api.rubyonrails.org/classes/ActiveSupport/Testing/Assertions.html) assertion line and that it's using the .count method to signify and confirm a new id for Post. But I'll ask my teacher tomorrow night and get back to this with what he says. 
+
+Getting back to my process, I ran the test and got an error. 
+
+    ERROR["test_should_post_create", PostsControllerTest, 2015-10-12 15:31:49 -0400]
+    test_should_post_create#PostsControllerTest (1444678309.30s)
+    NameError:         NameError: undefined local variable or method `post_params' for #<PostsController:0x007f91e167f488>
+            app/controllers/posts_controller.rb:20:in `create'
+            test/controllers/posts_controller_test.rb:30:in `block (2 levels) in  <class:PostsControllerTest>'
+            test/controllers/posts_controller_test.rb:29:in `block in <class:PostsControllerTest>'
+
+Right away from line three I see the test does not like the undefined method ```post_params```. From previous learning I know to create private method to resolve this. Using the Movie Night App events controller to model my method, I write:
+
+    	private
+
+	    def post_params
+	        params.require(:post).permit(:title, :body)
+	    end
+
+I run the test again and it passes.  
 ***
 **The Edit Action Test**
 
@@ -185,4 +255,3 @@ I modeled this test from Controller Test in {Rails Guides: What to Include in yo
 ***
 **The Destroy Action Test**
  
-
