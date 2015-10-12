@@ -158,11 +158,19 @@ and got an error
 
 The third line of this error is happening because test is expecting to find a corresponding file ```views/posts```. In the terminal I wrote ```touch app/views/posts/show.html.erb``` and ran the test again.
 
-Finally the tests works and I get a proper failure because I'm passed nil for the ```assert_not_nil assigns(:post)``` inside my action. 
+Finally the tests works and I get a proper failure because I passed nil in the SHOW action when ```assert_not_nil assigns(:post)``` was expecting me to pass @post. 
 
 Next I added ```@post = Post.find(params[:id]``` inside the show action and ran the test again and it passed.
 
 I'm not sure what happened in my earlier run. It was probably just me having my head up my butt in some sort of way. Needless to see the process error-ed, failed and passed as expected for the show action when I came back to it. No de-bugging was needed apparently aside from removing my head from a dark place :-1
+
+OBSERVATION: on the ```assert_not_nil(assigns(:<my instance>)``` test, it does not test to ensure the method being called on the instance. For example the ```assert_not_nil``` assertion on the get index test will pass as long I assign the correct instance of ```@posts``` and have it equal to something. For example, I discovered I'm able to get a passed test from writing:
+
+    def index
+       @posts = "cat"
+    end
+
+I'm still wrapping my head around the how's and whys to testing at this point, but I believe I will experience more testing for the correct methods in controllers when i work with my [posts integration tests](https://github.com/storycoder/twelve_blog/wiki/Posts-Integration-Testing). For now this is just for for thought that I still need testing to ensure I'm calling correct methods inside my actions.
 
 ***
 **The Create Action Test**
@@ -176,6 +184,5 @@ I'm not sure what happened in my earlier run. It was probably just me having my 
 ***
 **The Destroy Action Test**
  
-
 
 
