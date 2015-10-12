@@ -55,13 +55,13 @@ Next mackenzie created a new action and view. I wrote an almost identical test a
 
 I've now created the ```post.rb``` model.
 
-First test passed the "should get index" test but failed "should get new" test. But that's progress because before I was getting ERROR. Anyway, I got the following failure: 
-
+```assert_not_nil assigns(:posts)``` assertion passed in "should get index" test failed in "should get new". 
     1) Failure:
     PostsControllerTest#test_should_get_new  [/Users/josephmargolis/workspace/rails/12AppChallenge/the12in12_blog/test/controllers/posts_controller_test.rb:13]:
     Expected nil to not be nil.
 
-How was this so, when I assigned ```@post = Post.new``` in the controller. The answer I discovered was that i didn't assign the right path in the "should get new test". In copying ```assert_not_nil assigns(:posts)``` to this test, I did not account for the the fact the new is on a post path and not a posts path like the index. Once I changed this assertion to ```assert_not_nil assigns(:post)```, the test passed.
+But that's progress because before I was getting ERROR. Now the test is working like it's supposed to. 
+Still, how did it fail? Upon a close comparison using ```rake routes```, I figured it out. When I assigned ```@post = Post.new``` in the controller, I was accounting for having to use a singular new post_path to get to NEW whereas I wrote ```@posts = Post.all``` to INDEX because we access index via the pluralized posts_path. Unfortunately, that assertion test I'd written was looking for ```@post``` via the ```posts_path``` instead of ```@post``` via ```new_post_path```. Once I changed this assertion to ```assert_not_nil assigns(:post)```, the test passed.
 
 Now, both the index and new post_controller tests are written correctly to look for actions and assert assignment to the post/posts instance variable. 
 
@@ -81,29 +81,29 @@ Very early in this work of writing controller tests, I learned quickly that call
               DELETE /posts/:id(.:format)      posts#destroy
          root GET    /                         posts#index
 
-After writing the index action test based on the example in [Rails Guides](http://guides.rubyonrails.org/testing.html#what-to-include-in-your-functional-tests), I ran ran ```rake routes``` and immediately perceived the get in ```get :index``` to be somehow matching ```GET``` in ```posts GET    /posts(.:format)          posts#index```. If this was true, all I had to was use the ```rake routes``` chart to create new action test. In looking at the chart, I gathered that ```posts#new``` is also a ```GET``` and that I would need to write something like ```get :new``` in my test. 
+After writing the index action test based on the example in [Rails Guides](http://guides.rubyonrails.org/testing.html#what-to-include-in-your-functional-tests), I ran ```rake routes``` and immediately perceived the ```get``` in ```get :index``` to be somehow matching ```GET``` in ```posts **GET**    /posts(.:format)          posts#index```. If this was true, all I had to was use the ```rake routes``` chart to create my NEW action test. In looking at the chart, I gathered that ```posts#new``` is also a ```GET``` and that I would need to write something like ```get :new``` in my test. 
 
-Here is what I came up with:
+Here is what I came up with after the above trial and error:
 
     test "should get new" do 
-      get :new
-      assert_response :success
-      assert_not_nil assigns(:post)
+       get :new
+       assert_response :success
+       assert_not_nil assigns(:post)
     end
 
-In order to fail first, I run the test and come up with the following error:
+In order to fail first, I ran the test and came up with the following error:
 
     ERROR["test_should_get_new", PostsControllerTest, 2015-10-11 23:49:05 -0400]
      test_should_get_new#PostsControllerTest (1444621745.81s)
     AbstractController::ActionNotFound:         AbstractController::ActionNotFound: The action 'new' could not be found for PostsController
     test/controllers/posts_controller_test.rb:21:in `block in <class:PostsControllerTest>'
 
-The clue here the feedback ```AbstractController::ActionNotFound: The action 'new' could not be found for PostsController```. In other words, there is not new action in my controller. So I write into ```posts_controller.rb```:
+The clue here the feedback ```AbstractController::ActionNotFound: The action 'new' could not be found for PostsController```. In other words, there was no NEW action in my controller. So I wrote into ```posts_controller.rb```:
 
     def new
     end
 
-and get the following different error:
+and got the following different error:
 
     ERROR["test_should_get_new", PostsControllerTest, 2015-10-11 23:49:05 -0400]
      test_should_get_new#PostsControllerTest (1444621745.81s)
@@ -112,7 +112,7 @@ and get the following different error:
         
             test/controllers/posts_controller_test.rb:21:in `block in <class:PostsControllerTest>'
 
-My key clue in all this is ```ActionView::MissingTemplate: Missing template posts/new``` which points me to the views. Specifically, the controller is looking for a file called ```new.html.erb``` in the views/posts folder to match the controllers' "new" action and it's currently missing because it doesn't yet exist. That is until ```touch app/views/posts/new.html.erb```.  Viola! The test passes!! 
+My key clue in all this is ```ActionView::MissingTemplate: Missing template posts/new``` which points me to the views. Specifically, the controller is looking for a file called ```new.html.erb``` in the views/posts folder to match the controllers' "new" action and it's currently missing because it doesn't yet exist. That is until ```touch app/views/posts/new.html.erb```.  The assertion we discussed in the previous section on the test for the index action, ```assert_not_nil assigns(:post), is still in place and we write ```@post = Post.new``` in the controller which passes the match of ```@post``` the is looking for and... Viola! The test passes!! 
 
 ***
 **Test the Show Action**
@@ -144,7 +144,6 @@ How do I get the test in ```test/posts_controller_test.rb```, "should get show",
 ***
 **The Destroy Action Test**
  
-
 
 
 
