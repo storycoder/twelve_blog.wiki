@@ -63,3 +63,57 @@ First test passed the "should get index" test but failed "should get new" test. 
 How was this so, when I assigned ```@post = Post.new``` in the controller. The answer I discovered was that i didn't assign the right path in the "should get new test". In copying ```assert_not_nil assigns(:posts)``` to this test, I did not account for the the fact the new is on a post path and not a posts path like the index. Once I changed this assertion to ```assert_not_nil assigns(:post)```, the test passed.
 
 Now, both the index and new post_controller tests are written correctly to look for actions and assert assignment to the post/posts instance variable. 
+
+**Test the New Action**
+
+When writing controller tests, I'm learned quickly that calling ```rake routes``` in the terminal is invaluable.
+
+       Prefix Verb   URI Pattern               Controller#Action
+        posts GET    /posts(.:format)          posts#index
+              POST   /posts(.:format)          posts#create
+     new_post GET    /posts/new(.:format)      posts#new
+    edit_post GET    /posts/:id/edit(.:format) posts#edit
+         post GET    /posts/:id(.:format)      posts#show
+              PATCH  /posts/:id(.:format)      posts#update
+              PUT    /posts/:id(.:format)      posts#update
+              DELETE /posts/:id(.:format)      posts#destroy
+         root GET    /                         posts#index
+
+After writing the index action test based on the example in [Rails Guides](http://guides.rubyonrails.org/testing.html#what-to-include-in-your-functional-tests), I ran ran ```rake routes``` and immediately perceived the get in ```get :index``` to be somehow matching ```GET``` in ```posts GET    /posts(.:format)          posts#index```. If this was true, all I had to was use the ```rake routes``` chart to create new action test. In looking at the chart, I gathered that ```posts#new``` is also a ```GET``` and that I would need to write something like ```get :new``` in my test. 
+
+Here is what I came up with:
+
+    test "should get new" do 
+      get :new
+      assert_response :success
+      assert_not_nil assigns(:post)
+    end
+
+In order to fail first, I run the test and come up with the following error:
+
+    ERROR["test_should_get_new", PostsControllerTest, 2015-10-11 23:49:05 -0400]
+     test_should_get_new#PostsControllerTest (1444621745.81s)
+    AbstractController::ActionNotFound:         AbstractController::ActionNotFound: The action 'new' could not be found for PostsController
+    test/controllers/posts_controller_test.rb:21:in `block in <class:PostsControllerTest>'
+
+The clue here the feedback ```AbstractController::ActionNotFound: The action 'new' could not be found for PostsController```. In other words, there is not new action in my controller. So I write into ```posts_controller.rb```:
+
+    def new
+    end
+
+and get the following different error:
+
+    ERROR["test_should_get_new", PostsControllerTest, 2015-10-11 23:49:05 -0400]
+     test_should_get_new#PostsControllerTest (1444621745.81s)
+    ActionView::MissingTemplate:         ActionView::MissingTemplate: Missing template posts/new, application/new with {:locale=>[:en], :formats=>[:html], :variants=>[], :handlers=>[:erb, :builder, :raw, :ruby, :coffee, :jbuilder]}. Searched in:
+          * "/Users/josephmargolis/workspace/rails/app_challenge/twelve_blog/app/views"
+        
+            test/controllers/posts_controller_test.rb:21:in `block in <class:PostsControllerTest>'
+
+My key clue in all this is ```ActionView::MissingTemplate: Missing template posts/new``` which points me to the views. Specifically, the controller is looking for a file called ```new.html.erb``` in the views/posts folder to match the controllers' "new" action and it's currently missing because it doesn't yet exist. That is until ```touch app/views/posts/new.html.erb```.  Viola! The test passes!! 
+
+
+
+
+
+
