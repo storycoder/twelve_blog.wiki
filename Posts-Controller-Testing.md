@@ -47,15 +47,15 @@ I run guardfile and get something new from Guard, not an error but a failure:
     PostsControllerTest#test_should_get_index [/Users/josephmargolis/workspace/rails/12AppChallenge/the12in12_blog/test/controllers/posts_controller_test.rb:7]:
     Expected nil to not be nil.```
 
-This test points me to a failure due to line 7 of the test ```assert_not_nil assigns(:posts)```. My understanding is that this test is looking for an instance variable for @posts, but my hunch is that this test is not relevant yet because there is not a post.rb model yet. I don't know for sure at this point, but I believe that once we create a valid instance variable via the model and associate it through index, this test will pass. I will follow up once we get to the model to see if my hunch works out.
+This test points me to a failure due to line 7 of the test, an assertion: ```assert_not_nil assigns(:posts)```. My understanding is that this test is looking for an instance variable called @posts, but my hunch is that this test is not relevant yet because there is not a post.rb model yet. I don't know for sure at this point, but I believe that once we create a valid instance variable via the model and associate it through index, this test will pass. I will follow up once we get to the model to see if my hunch works out.
 
 Next mackenzie created a new action and view. I wrote an almost identical test and it errored and failed the same way as the index test. The key difference is we use ```get :new``` instead of ```get :index```
 
-UPDATE:
+  **UPDATE:**
 
 I've now created the ```post.rb``` model.
 
-First test passed the "should get index" test but failed "should get new" test. I got the following failure:
+First test passed the "should get index" test but failed "should get new" test. But that's progress because before I was getting ERROR. Anyway, I got the following failure: 
 
     1) Failure:
     PostsControllerTest#test_should_get_new  [/Users/josephmargolis/workspace/rails/12AppChallenge/the12in12_blog/test/controllers/posts_controller_test.rb:13]:
