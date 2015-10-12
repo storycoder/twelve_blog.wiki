@@ -1,4 +1,5 @@
 **The Index Action Test (with insights on the New Action)**
+
 Mackenzie created posts controller and added the index action to it. 
 Before adding this action myself, I wrote the following test in ```test\controllers\posts_controller_test.rb``` using mini-tests and Guardfile. (Also used [http://guides.rubyonrails.org/testing.html#functional-tests-for-your-controllers](http://guides.rubyonrails.org/testing.html#functional-tests-for-your-controllers) as a resource)
 
