@@ -1,4 +1,4 @@
-**Test 1**
+**The Index Action Test (with insights on the New Action)**
 Mackenzie created posts controller and added the index action to it. 
 Before adding this action myself, I wrote the following test in ```test\controllers\posts_controller_test.rb``` using mini-tests and Guardfile. (Also used [http://guides.rubyonrails.org/testing.html#functional-tests-for-your-controllers](http://guides.rubyonrails.org/testing.html#functional-tests-for-your-controllers) as a resource)
 
@@ -65,7 +65,7 @@ How was this so, when I assigned ```@post = Post.new``` in the controller. The a
 Now, both the index and new post_controller tests are written correctly to look for actions and assert assignment to the post/posts instance variable. 
 
 ***
-**Test the New Action**
+**The New Action Test**
 
 Very early in this work of writing controller tests, I learned quickly that calling ```rake routes``` in the terminal is invaluable.
 
@@ -116,6 +116,8 @@ My key clue in all this is ```ActionView::MissingTemplate: Missing template post
 ***
 **Test the Show Action**
 
+I used the documentation for a Controller Test in [Rails Guides: A Guide to Testing: Setup and Teardown](http://guides.rubyonrails.org/testing.html#setup-and-teardown) to create my test below.
+
     def setup
       @post = posts(:entry_one)
     end
@@ -141,7 +143,6 @@ How do I get the test in ```test/posts_controller_test.rb```, "should get show",
 ***
 **The Destroy Action Test**
  
-
 
 
 
