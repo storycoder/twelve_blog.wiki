@@ -175,6 +175,7 @@ I'm still wrapping my head around the how's and whys to testing at this point, b
 ***
 **The Create Action Test**
 
+I modeled this test from Controller Test in {Rails Guides: What to Include in your Tests](http://guides.rubyonrails.org/testing.html#what-to-include-in-your-functional-tests)
 ***
 **The Edit Action Test**
 
@@ -184,5 +185,4 @@ I'm still wrapping my head around the how's and whys to testing at this point, b
 ***
 **The Destroy Action Test**
  
-
 
