@@ -1,8 +1,11 @@
-###**Resources**
-Key resources that assisted me in building my tests:
-* [Official Capybara Page](http://jnicklas.github.io/capybara/)
+###**Key Testing Resources**
 * [Rails Guides: A Guide to Testing](http://guides.rubyonrails.org/testing.html)
+* [Ruby API on Testing Assertions](http://api.rubyonrails.org/classes/ActiveSupport/Testing/Assertions.html)
+
+**Integration Testing**
+* [Official Capybara Page](http://jnicklas.github.io/capybara/)
+
+**Controller Testing**
 * [Movie Night App - Events Controller / from my Next Level Rails Class]()
 * [My Stack Overflow on my Update Action URL error](http://stackoverflow.com/questions/33071981/rails-controller-testing-actioncontrollerurlgenerationerror-no-route-matches/33082850#33082850)
-* [Ruby API on Testing Assertions](http://api.rubyonrails.org/classes/ActiveSupport/Testing/Assertions.html)
 * [Edge Rails: PATCH is the new primary HTTP method for updates](http://weblog.rubyonrails.org/2012/2/26/edge-rails-patch-is-the-new-primary-http-method-for-updates/)
