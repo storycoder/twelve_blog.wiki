@@ -337,6 +337,57 @@ Upon this wise counsel, I wrote the following code to pass the fixture into the 
     end
 
 Viola!! The test passed. [Note: I believe there's more to how I discovered I needed call ```@post.id``` in my test, but I did not document as I went when writing this, so I can't fully recall. I do however better understand how to make the relationship between setup and testing useful.
+
+UPDATE: It just came to me when I started documenting how I created the destroy action. When I ran into the URL error with update. I left it there for a while continued with the destroy action below and used an example of a Destroy test in [Rails Guides: Setup and Teardown](http://guides.rubyonrails.org/testing.html#setup-and-teardown) which gave the following example for passing an id into a test based on a setup method for calling a fixture ```delete :destroy, id: @article.id```. This information, combined with my Stack Overflow feedback, helped me form a functional test. Jury is still out on PATCH v PUT. Will update again as soon as I know something. 
 ***
 **The Destroy Action Test**
+
+The destroy test was duplicated from the destroy example in [Rails Guides:Setup and Teardown](http://guides.rubyonrails.org/testing.html#setup-and-teardown). 
+
+Here is my test:
+
+    test "should destroy post" do
+      assert_difference('Post.count', -1) do
+        delete :destroy, id: @post.id
+      end
  
+      assert_redirected_to posts_path
+    end
+
+I ran the test and, as expected, I got an error for having a missing action in my controller. Once I added the action and ran the test again, I get the expected error for a missing view. But my understanding is that delete, like update and create, is a function in of itself and not requirements for data from a model to pass to a view. That's why the controller redirects to path connected to a view. 
+
+So this is the controller I wrote based [Tim Cheadle's Movie Night App events controller](https://github.com/timcheadle/movie-night/blob/master/app/controllers/events_controller.rb):
+
+    def destroy
+       @post = Post.find(params[:id])
+       @post.destroy
+       redirect_to posts_url, notice: 'Post deleted successfully'
+    end
+ 
+I ran the test and it passed. But does it test for all the required functions in the delete action?
+
+```@post = Post.find(params[:id])``` and ```@post.destroy``` inside this action seem to be connected to
+    
+    assert_difference('Post.count', -1) do
+      delete :destroy, id: @post.id
+    end
+
+of the destroy action test. I don't fully interpret this, but I believe it's testing for an assertion that there is a difference between ```Post.count``` and ```Post.count -1``` once delete utlizes delete utlizes the destroy method to destroy  a specific post as identified by its unique id (```delete :destroy, id: @post.id```. The ```id:``` attribute in the test corresponds, in my opinion, to ```@post = Post.find(params[:id]) in the controller and ```:destroy``` in the test corresponds with ```@post.destroy``` in the controller. 
+
+The final part of the test we haven't covered is ```assert_redirected_to posts_path```. I believe this line of code passes the test because ```redirect_to posts_url, notice: 'Post deleted successfully'``` is written into the controller's destroy action. I know this because I've tested by changing it in the controller to a singular ```redirect_to **post**_url``` path and returned a test failure.
+***
+**Post Params**
+
+In case I didn't get into this satisfactorily above, I'm sharing my understanding of ```post_params``` here. This is based only on my current understanding as of 10/13/15. For ```posts_controller.rb``` to pass specific attributes from a data model to a view, it must have permission based on how the rails framework is built. When the Create action calls a ```post_params``` method, it's actually looking for a method that will confirm which of a model's attributes are allowed to be saved from the controller for later use in posts/views. 
+
+Again this is based on my understanding, rails framework calls for the ```post_params``` to be created in private method, usually place right below a controller's destroy action.
+
+This is the private method I wrote for the posts controller. 
+
+    private
+
+	def post_params
+	    params.require(:post).permit(:title, :body)
+	end
+
+Without this method, my "put Create" test will return an ERROR for their being an undefined method for 'post_params'.
