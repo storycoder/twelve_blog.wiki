@@ -1,6 +1,7 @@
 ###**Key Testing Resources**
 * [Rails Guides: A Guide to Testing](http://guides.rubyonrails.org/testing.html)
 * [Ruby API on Testing Assertions](http://api.rubyonrails.org/classes/ActiveSupport/Testing/Assertions.html)
+* [My Test Model: Mackenzie Child's Blog App Video](https://mackenziechild.me/12-in-12/2/)
 
 **Integration Testing**
 * [Official Capybara Page](http://jnicklas.github.io/capybara/)
