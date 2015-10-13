@@ -170,7 +170,7 @@ OBSERVATION: on the ```assert_not_nil(assigns(:<my instance>)``` test, it does n
        @posts = "cat"
     end
 
-I'm still wrapping my head around the how's and whys to testing at this point, but I believe I will experience more testing for the correct methods in controllers when i work with my [posts integration tests](https://github.com/storycoder/twelve_blog/wiki/Posts-Integration-Testing). For now this is just for for thought that I still need testing to ensure I'm calling correct methods inside my actions.
+I'm still wrapping my head around the how's and whys to testing at this point, but I believe I will experience more testing for the correct methods in controllers when i work with my [posts integration tests](https://github.com/storycoder/twelve_blog/wiki/Posts-Integration-Testing). For now, this is just food for thought. This may not test all the functions I'd like for it too, but I believe it's still helpful.
 
 ***
 **The Create Action Test**
@@ -245,10 +245,51 @@ Right away from line three I see the test does not like the undefined method ```
 	        params.require(:post).permit(:title, :body)
 	    end
 
-I run the test again and it passes.  
+I ran the test again and it passed.  
 ***
 **The Edit Action Test**
 
+I wrotte the following test for the Edit Action
+
+    test "should get edit" do 
+       get :edit, id: @post.id
+       assert_response :success
+       assert_not_nil assigns(:post)
+    end
+
+I ran the test. As and printed below, the test is looking for and edit action and can't find it because it doesn't yet exist, thus the error:
+
+    ERROR["test_should_get_edit", PostsControllerTest, 2015-10-13 05:15:13 -0400]
+    test_should_get_edit#PostsControllerTest (1444727713.12s)
+    AbstractController::ActionNotFound:         AbstractController::ActionNotFound: The action 'edit' could not be found for PostsController
+            test/controllers/posts_controller_test.rb:39:in `block in <class:PostsControllerTest>'
+
+I wrote the edit action
+
+    def edit
+    end
+
+I got another error. 
+
+    ERROR["test_should_get_edit", PostsControllerTest, 2015-10-13 05:15:12 -0400]
+    test_should_get_edit#PostsControllerTest (1444727712.94s)
+    ActionView::MissingTemplate:         ActionView::MissingTemplate: Missing template posts/edit, application/edit with {:locale=>[:en], :formats=>[:html], :variants=>[], :handlers=>[:erb, :builder, :raw, :ruby, :coffee, :jbuilder]}. Searched in:
+          * "/Users/josephmargolis/workspace/rails/app_challenge/twelve_blog/app/views"
+        
+            test/controllers/posts_controller_test.rb:39:in `block in <class:PostsControllerTest>'
+
+This test get's another error because it's expecting to see edit in the posts view. In my terminal I entered ```touch app/views/posts/edit.html.erb``` and run the test. 
+
+     FAIL["test_should_get_edit", PostsControllerTest, 2015-10-13 05:15:13 -0400]
+     test_should_get_edit#PostsControllerTest (1444727713.04s)
+        Expected nil to not be nil.
+        test/controllers/posts_controller_test.rb:41:in `block in <class:PostsControllerTest>'
+
+Finally test is working the way it's supposed to, but I'm getting a failure because it's looking for ```@post = <something>```. 
+
+In this action I'm going to leave it there for now. I'll try to make the action functional based on work with [integration](https://github.com/storycoder/twelve_blog/wiki/Posts-Integration-Testing) testing that I've yet to do with Edit. For now literally ```@post = "something"``` inside the edit action.
+
+I ran the test and it passed.
 ***
 **The Update Action Test**
 
