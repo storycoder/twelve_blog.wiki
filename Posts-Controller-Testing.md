@@ -292,7 +292,51 @@ In this action I'm going to leave it there for now. I'll try to make the action 
 I ran the test and it passed.
 ***
 **The Update Action Test**
+There a story to this test and it involves my first question I ever posed to Stack Over flow. First ran ```rake routes``` and discovered that the update can either be ```PUT``` or ```PATCH```. Looking at the Create Action test, I came up with this similar test. PUT is used to replace the file as part of the update process. PATCH is for partial updates to a file. I'm going to ask my teacher about this in class and will update this with the answer. [Read here for more information on the difference between PUT and PATCH](http://weblog.rubyonrails.org/2012/2/26/edge-rails-patch-is-the-new-primary-http-method-for-updates/). As you can see in line three of my test below, ```put``` is what I chose but that could change because the documentation said something to the effect of PATCH being more of the standard. 
 
+    test "should update post" do 
+      assert_difference('Post.count') do 
+        put :update, post: {title: 'My Post', body: 'Updated Ipsum'}
+      end
+    
+      assert_redirected_to post_path(assigns(:post))
+    end
+
+I ran this without an action at all and got an action error. I added the edit action and got the expected missing view error. 
+
+It got challenging for me after I passed functionality inside the action based on the [Movie Night App](https://github.com/timcheadle/movie-night/blob/master/app/controllers/events_controller.rb). Here's what I wrote:
+
+       def update
+	  @post = Post.find(params[:id])
+
+	  if @post.update(post_params)
+			redirect_to @post, notice: 'Event updated successfully'
+	  else
+	    render :edit
+	  end
+       end
+
+Here's the error the really stumped me. 
+
+    ERROR["test_should_update_post", PostsControllerTest, 2015-10-11 12:12:31 -0400]
+    test_should_update_post#PostsControllerTest (1444579951.69s)
+    ActionController::UrlGenerationError:         ActionController::UrlGenerationError: No route matches {:action=>"update", :controller=>"posts", :post=>{:title=>"My Post", :body=>"Updated Ipsum"}}
+            test/controllers/posts_controller_test.rb:51:in `block (2 levels) in  <class:PostsControllerTest>'
+            test/controllers/posts_controller_test.rb:50:in `block in <class:PostsControllerTest>’
+
+After searching and pulling out of hair, I finally posted [my query to Stack Overflow](http://stackoverflow.com/questions/33071981/rails-controller-testing-actioncontrollerurlgenerationerror-no-route-matches/33082850#33082850) and two people steered me in the right direction. The key takeaway is that I was not passing an id into my test despite passing one into update action in the controller. 
+
+Upon this wise counsel, I wrote the following code to pass the fixture into the test via my setup method.
+
+    test "should update post" do 
+      assert_no_difference('Post.count') do 
+        put :update, id: @post.id, post: {title: 'My Post', body: 'Updated Ipsum'}
+      end
+
+      assert_redirected_to post_path(assigns(:post))
+    end
+
+Viola!! The test passed. [Note: I believe there's more to how I discovered I needed call ```@post.id``` in my test, but I did not document as I went when writing this, so I can't fully recall. I do however better understand how to make the relationship between setup and testing useful.
 ***
 **The Destroy Action Test**
  
