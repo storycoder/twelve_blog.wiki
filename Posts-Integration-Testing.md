@@ -131,4 +131,34 @@ UPDATE: I can now confirm that the test is at least accessing ```posts/index.htm
 Specifically look to the line of code that's causing the error ```rb:14``` which is looking to see if the page has the content, "Posts." This error occurs due to changing ```<h1>Posts</h1>``` to ```<h1>Post</h1>``` in ```posts/index.html.erb```. Once I change it back, the test moves on to original error.
 
 **SEE ERROR UPDATES ABOVE**
+
 ***
+**The 'index shows all posts' Test**
+It's 10/13/15, two days since I wrote these two tests. So I decided to revisit them somewhat anew. Using the two tests I've already written, I repeated the test with the approach of making it fail line by line in order to closely watch for which each specific assertion is testing for with the fixtures. I'm not going to get into specifics. But here is what I learned from each assertion. 
+
+* ```assert page.has_content?('Posts')``` is looking for a string of content that says 'Post' and it is case sensitive. 
+* ```assert page.has_content?(@entry_one.title)``` is looking for a post.title to puts from the database via the @posts path.
+* The same goes for ```assert page.has_content?(@entry_one.body)``` as went for ```assert page.has_content?(@entry_one.title)```
+* calls for ```@entry_one.<method>``` on ```index.html.erb``` tested exactly as calls for ```entry_two.<method> did. 
+***
+**The 'Can create posts' Test**
+
+Since I was trying to pass the index test with only the necessary lines of code to meet the test assertions, the create test failed when I ran it for the first time. 
+
+    ERROR["test_Can_create_posts", PostsTest, 2015-10-13 14:59:41 -0400]
+    test_Can_create_posts#PostsTest (1444762781.81s)
+    Capybara::ElementNotFound:         Capybara::ElementNotFound: Unable to find link "Create Post"
+            test/integration/posts_test.rb:26:in `block in <class:PostsTest>'
+
+It failed because it's unable to find the "Create Post" link on ```index.html.erb```. Why is it starting at index instead of new? I we recall the setup method, we'll see it's requiring every test to begin by visiting ```posts_path``` - the index page.
+
+That's where ```click_link``` comes in. This command tells the test to follow the path on the index page the "Create Post" link is written to follow. Since Mackenzie wants me to have a way to create a new post. It's linked to ```new_post_path``` as such: ```<%= link_to 'Create Post', new_post_path %>```. 
+
+Once include this line and ran the test, I return a new error.
+
+    ERROR["test_Can_create_posts", PostsTest, 2015-10-13 14:59:41 -0400]
+    test_Can_create_posts#PostsTest (1444762781.76s)
+    Capybara::ElementNotFound:         Capybara::ElementNotFound: Unable to find field "Title"
+            test/integration/posts_test.rb:28:in `block in <class:PostsTest>'  
+
+```Capybara::ElementNotFound: Unable to find field "Title"``` tells me the that the click link element has passed and now I'm getting an error because ```posts/new.html.erb``` is not properly displaying a Title element is looking for. Currently my new page is completely blank based on previous work I did with [controller testing](https://github.com/storycoder/twelve_blog/wiki/Posts-Controller-Testing), so this is to be expected. 
