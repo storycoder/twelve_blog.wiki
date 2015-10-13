@@ -378,7 +378,7 @@ The final part of the test we haven't covered is ```assert_redirected_to posts_p
 ***
 **Post Params**
 
-In case I didn't get into this satisfactorily above, I'm sharing my understanding of ```post_params``` here. This is based only on my current understanding as of 10/13/15. For ```posts_controller.rb``` to pass specific attributes from a data model to a view, it must have permission based on how the rails framework is built. When the Create action calls a ```post_params``` method, it's actually looking for a method that will confirm which of a model's attributes are allowed to be saved from the controller for later use in posts/views. 
+In case I didn't get into this satisfactorily above, I'm sharing my understanding of ```post_params``` here. This is based only on my current understanding as of 10/13/15. For ```posts_controller.rb``` to store pass attributes attributes from a user to a model for storage in a database, it must have permission based on how the rails framework is built. Therefore, when the Create action calls a ```post_params``` method, it's actually looking for a method that will confirm that if attributes it's receiving data from are allowed to pass through the ```post.rb``` model to be saved in the ```tweleve_blog``` database from the controller for later use. 
 
 Again this is based on my understanding, rails framework calls for the ```post_params``` to be created in private method, usually place right below a controller's destroy action.
 
