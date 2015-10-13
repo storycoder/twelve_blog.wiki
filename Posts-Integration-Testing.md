@@ -1,3 +1,10 @@
+**ERROR UPDATE** 10/13/15 4:11 pm ET:
+Big oops on my part and big up to the person who responded to my plea for help on the [Capybara Google Forum](https://groups.google.com/forum/#!topic/ruby-capybara/4E4-GCsRHgY). 
+
+The solution was simple simple simple. Did I mention it was simple? Apparently, I'd created my setup method to be able pass my fixtures as ```def se**t_u**p``` rather than the correct ```def setup```.
+
+Once I corrected this, the tests passed.
+
 **ERROR UPDATE** 10/11/15 2:28 pm ET:
 I just received a response to my query concerned these errors in the [Capybara Google Group](https://groups.google.com/forum/#!topic/ruby-capybara/4E4-GCsRHgY) and the error is so obvious it's inconspicuous. 
 
