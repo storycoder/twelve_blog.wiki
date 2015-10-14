@@ -162,3 +162,8 @@ Once include this line and ran the test, I return a new error.
             test/integration/posts_test.rb:28:in `block in <class:PostsTest>'  
 
 ```Capybara::ElementNotFound: Unable to find field "Title"``` tells me the that the click link element has passed and now I'm getting an error because ```posts/new.html.erb``` is not properly displaying a Title element is looking for. Currently my new page is completely blank based on previous work I did with [controller testing](https://github.com/storycoder/twelve_blog/wiki/Posts-Controller-Testing), so this is to be expected. 
+
+Since I'd made new blank, I re-wrote my code line-by-line to the test requirements and it continued to advance testing to pass step-by-step until the second the last line ```assert page.has_content?('My Blog Entry')```. It was not finding this line there's a step that occurs on the create action in the controller that redirects back to ```show.html.erb```. to duplicate this I added ```visit post``` one line above. All tests passed. That's the 'Can create posts' test. 
+***
+**The 'can edit posts' test**
+
