@@ -165,5 +165,22 @@ Once include this line and ran the test, I return a new error.
 
 Since I'd made new blank, I re-wrote my code line-by-line to the test requirements and it continued to advance testing to pass step-by-step until the second the last line ```assert page.has_content?('My Blog Entry')```. It was not finding this line there's a step that occurs on the create action in the controller that redirects back to ```show.html.erb```. to duplicate this I added ```visit post``` one line above. All tests passed. That's the 'Can create posts' test. 
 ***
-**The 'can edit posts' test**
+**The 'can update posts' Test**
+This test was interesting to build. I ended up have to look on at a ```show.html.erb``` pages on the Movie Night App to remember how to link up my attributes. But once I did that, everything worked as I designed in the test up until the click_button method on the 'Update Post' line. 
 
+Here is my test:
+
+	test 'Can update posts' do
+	   click_link @entry_one.title
+           click_link('Edit Post')
+
+	   fill_in 'Title', with: 'My Blog edit'
+	   fill_in 'Body', with: 'My test ipsum is your test ipsum'
+
+	   click_button 'Update Post'
+
+	   assert page.has_content?('My Blog edit')
+	   assert page.has_content?('My test ipsum is your test ipsum')
+	end
+
+I passed the fixture into this test via the set up. Like I said above, all the line passed until I got to my button link that I had written as ```click_button 'Create Edit'```. After much trial and error, review the [Movie night integration test for update]() from my Next Level Rails test and noticed that my teacher had written ```click_button 'Update Post'```. Immediately looked at his ```_form.html.erb file and noticed ```<%= f.submit %>``` did not have any text for link. I assumed that this method per rails knows whether to do an edit or create based on whether the form is being rendered on ```new.html.erb``` or ```edit.html.erb``` and will auto complete that text in the button based on how new relates to create and edit relates to update in the controller. That's an interesting discovery. It's cool because you don't have to think about it. But it also means that when using a standard form for edit and new views, you can't get fancy with the submit action. Once I connected that and put all the proper views on the show page, so that the test would find the edit link and the completed posts after ```f.submit```, the test passed. 
