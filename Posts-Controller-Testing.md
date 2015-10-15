@@ -292,6 +292,7 @@ In this action I'm going to leave it there for now. I'll try to make the action 
 I ran the test and it passed.
 ***
 **The Update Action Test**
+
 There a story to this test and it involves my first question I ever posed to Stack Over flow. First ran ```rake routes``` and discovered that the update can either be ```PUT``` or ```PATCH```. Looking at the Create Action test, I came up with this similar test. PUT is used to replace the file as part of the update process. PATCH is for partial updates to a file. I'm going to ask my teacher about this in class and will update this with the answer. [Read here for more information on the difference between PUT and PATCH](http://weblog.rubyonrails.org/2012/2/26/edge-rails-patch-is-the-new-primary-http-method-for-updates/). As you can see in line three of my test below, ```put``` is what I chose but that could change because the documentation said something to the effect of PATCH being more of the standard. 
 
     test "should update post" do 
