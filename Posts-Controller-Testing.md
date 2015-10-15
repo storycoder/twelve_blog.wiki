@@ -184,7 +184,7 @@ Unfortunately there was not a given path to the right of POST. But I looked at s
 Here's my test:
 
     test "should post create" do 
-      assert_difference('Post.count') do 
+      assert_difference('Post.count', +1) do 
         post :create, post: {title: 'My Post', body: 'Some ipsum'}
       end
 
