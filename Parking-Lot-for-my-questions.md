@@ -1,7 +1,7 @@
 This is my space to hold idea that leave me puzzled. Specifically I will place ideas here that are important to know, need further information that I'm having difficulty finding myself and are not fundamentally stopping my progress on this app.
 
 ***
-**PATCH vs PUT in the UPDATE Action
+**PATCH vs PUT in the UPDATE Action**
 In the section on the UPDATE Action of my [Controller Tests Wiki](https://github.com/storycoder/twelve_blog/wiki/Posts-Controller-Testing), I wrote about my lack of clarity over the difference between PATCH and PUT in the update action below. After talking to my instructor, I now can say safely that PUT is going away in one of the upcoming updates to rails and the PATCH will be the standard. Easy enough for me. That's why I've changed my test in the wiki and in my app. Now you will see ```patch :update, id: @post.id, post: {title: 'My Post', body: 'Updated Ipsum'}``` instead of ```put :update, id: @post.id, post: {title: 'My Post', body: 'Updated Ipsum'}```
 ***
 **The deal with ```Post.count``` in CREATE, UPDATE, DELETE actions**
