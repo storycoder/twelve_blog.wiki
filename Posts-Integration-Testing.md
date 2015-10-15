@@ -184,3 +184,25 @@ Here is my test:
 	end
 
 I passed the fixture into this test via the set up. Like I said above, all the line passed until I got to my button link that I had written as ```click_button 'Create Edit'```. After much trial and error, review the [Movie night integration test for update](https://github.com/timcheadle/movie-night/blob/master/test/integration/events_test.rb) from my Next Level Rails test and noticed that my teacher had written ```click_button 'Update Post'```. I immediately looked at his ```_form.html.erb``` file and noticed ```<%= f.submit %>``` did not have any text to the right naming the link. I assumed that this method per rails knows whether to do an edit or create based on whether the form is being rendered on ```new.html.erb``` or ```edit.html.erb``` and will auto complete that text in the button based on how new relates to create and edit relates to update in the controller. That's an interesting discovery. It's cool because you don't have to think about it. But it also means that when using a standard form for edit and new views, you can't get fancy with the submit action. Once I connected that and put all the proper views on the show page, so that the test would find the edit link and the completed posts after ```f.submit```, the test passed. 
+***
+**The 'can delete posts' Test**
+I modeled this test from the delete events test in the [Movie Night app](https://github.com/timcheadle/movie-night/blob/master/test/integration/events_test.rb). Once I did this I programmed ```posts/show.html.erb``` to Delete to the test. Again, I passed setup via ```@entry_one```. 
+
+Here's my test: 
+
+	test 'Can destroy posts' do
+		click_link @entry_one.title
+		click_link('Delete Post')
+
+		refute page.has_content?(@entry_one.title)
+		refute page.has_content?(@entry_one.body)
+	end
+
+Here's my ```show.html.erb```.
+
+    <h1><%= @post.title %></h1>
+    <p><%= @post.body %></p>
+    <%= link_to 'Edit Post', edit_post_path %>
+    <%= link_to 'Delete Post', post_path(@post), method: :delete, data: { confirm: 'Are you sure you want to delete #{@post.title}'} %>
+
+I had to rely on the Movie Night app integration to recall the refutations at the end of the test. But this makes sense to me now that's i've done this myself. If I delete something, I would want a test the refutes that the page has content because it's not supposed to after @post is deleted. For Create and Update the opposite is true because there is supposed to be content because content is either being created or updated inside those actions, not removed. This makes sense. 
