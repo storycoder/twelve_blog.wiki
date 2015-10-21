@@ -7,6 +7,7 @@
 * [Official Capybara Page](http://jnicklas.github.io/capybara/)
 * [My ```set_up``` error request to the Capybara Google Group](https://groups.google.com/forum/#!topic/ruby-capybara/4E4-GCsRHgY)
 * [Movie Night App - Events Integration Test from my Next Level Rails Class](https://github.com/timcheadle/movie-night/blob/master/test/integration/events_test.rb)
+* [My question about testing for having links,hrefs](https://groups.google.com/forum/#!topic/ruby-capybara/8UEdlMX7How)
 
 **Controller Testing**
 * [Movie Night App - Events Controller from my Next Level Rails Class](https://github.com/timcheadle/movie-night/blob/master/app/controllers/events_controller.rb)
